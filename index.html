@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Diwali WhatsApp Message 🎆</title>
+  <style>
+    /* === Base Styles === */
+    :root {
+      --bg: #0d0f1b;
+      --card: #15192b;
+      --accent: #ffb020;
+      --accent2: #ff6b6b;
+      --text: #f2f2f7;
+      --muted: #9da3b0;
+      --glass: rgba(255,255,255,0.05);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #070b18 0%, #0b1222 100%);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      font-size: 40px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 0 20px rgba(255,176,32,0.4);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* === Layout === */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--glass);
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 10px;
+      resize: vertical;
+      min-height: 160px;
+    }
+
+    label {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button, a.whatsapp {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border: none;
+      color: #0b1220;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.3);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .preview {
+      background: #0b1220;
+      color: #f4f4f4;
+      padding: 14px;
+      border-radius: 8px;
+      min-height: 160px;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo">🪔</div>
+      <div>
+        <h1>Happy Diwali WhatsApp Message 🎆</h1>
+        <p>Create and share your Diwali greetings instantly!</p>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <label for="msg">Your Message</label>
+        <textarea id="msg">
+✨ Happy Diwali! ✨
+
+Wishing you and your family a festival full of light, joy and prosperity.
+May this Diwali bring new hopes, new opportunities, and endless happiness.
+🪔🪔🪔
+
+Warm wishes,
+[Your Name]
+        </textarea>
+
+        <div class="buttons">
+          <button id="updateBtn" class="secondary">Update Preview</button>
+          <button id="copyBtn">Copy Message</button>
+          <button id="shareBtn" class="secondary">Native Share</button>
+          <button id="resetBtn" class="secondary">Reset</button>
+        </div>
+        <p style="margin-top:8px;">Characters: <span id="count">0</span></p>
+      </div>
+
+      <div class="card">
+        <label>Preview</label>
+        <div class="preview" id="preview"></div>
+
+        <a id="whatsappLink" class="whatsapp" href="#" target="_blank">Open in WhatsApp</a>
+        <button id="showNumberBtn" class="secondary" style="margin-top:8px;">Send to Specific Number</button>
+
+        <div id="numberSection" class="hidden">
+          <label style="margin-top:8px;">Enter Number (with country code, no +)</label>
+          <input type="tel" id="phoneInput" placeholder="e.g. 919812345678">
+          <button id="sendNumberBtn" class="secondary" style="margin-top:8px;">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>Made with ❤️ for Diwali Celebrations — Share the light of happiness 🪔</footer>
+  </main>
+
+  <script>
+    const msg = document.getElementById('msg');
+    const preview = document.getElementById('preview');
+    const count = document.getElementById('count');
+    const link = document.getElementById('whatsappLink');
+    const copyBtn = document.getElementById('copyBtn');
+    const updateBtn = document.getElementById('updateBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const showNumberBtn = document.getElementById('showNumberBtn');
+    const numberSection = document.getElementById('numberSection');
+    const phoneInput = document.getElementById('phoneInput');
+    const sendNumberBtn = document.getElementById('sendNumberBtn');
+
+    const defaultMsg = `✨ Happy Diwali! ✨
+
+Wishing you and your family a festival full of light, joy and prosperity.
+May this Diwali bring new hopes, new opportunities, and endless happiness.
+🪔🪔🪔
+
+Warm wishes,
+[Your Name]`;
+
+    function updatePreview() {
+      const text = msg.value.trim();
+      preview.textContent = text || '(Your preview will appear here)';
+      count.textContent = msg.value.length;
+      const encoded = encodeURIComponent(text);
+      link.href = `https://wa.me/?text=${encoded}`;
+    }
+
+    msg.addEventListener('input', updatePreview);
+    updateBtn.addEventListener('click', updatePreview);
+    resetBtn.addEventListener('click', () => {
+      msg.value = defaultMsg;
+      updatePreview();
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(msg.value);
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(() => copyBtn.textContent = "Copy Message", 1500);
+      } catch {
+        alert("Unable to copy. Try manually selecting the text.");
+      }
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      if (navigator.share) {
+        await navigator.share({
+          title: "Happy Diwali 🎆",
+          text: msg.value
+        });
+      } else {
+        alert("Your browser doesn't support native sharing. Use 'Open in WhatsApp' instead.");
+      }
+    });
+
+    showNumberBtn.addEventListener('click', () => {
+      numberSection.classList.toggle('hidden');
+    });
+
+    sendNumberBtn.addEventListener('click', () => {
+      const number = phoneInput.value.replace(/\D/g, '');
+      if (!number) return alert("Enter a valid number with country code (e.g. 9198...)");
+      const text = encodeURIComponent(msg.value);
+      window.open(`https://wa.me/${number}?text=${text}`, '_blank');
+    });
+
+    // Initial
+    msg.value = defaultMsg;
+    updatePreview();
+  </script>
+</body>
+</html>
